@@ -1,0 +1,265 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.vibecode.app.debug"
+4    android:versionCode="1"
+5    android:versionName="1.0.0-debug" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="24"
+9        android:targetSdkVersion="35" />
+10
+11    <!-- Internet permission (for WebView local loading and potential future features) -->
+12    <uses-permission android:name="android.permission.INTERNET" />
+12-->D:\Project\VibeCode\app\src\main\AndroidManifest.xml:6:5-67
+12-->D:\Project\VibeCode\app\src\main\AndroidManifest.xml:6:22-64
+13
+14    <!-- Storage permissions for older devices (pre-SAF fallback) -->
+15    <uses-permission
+15-->D:\Project\VibeCode\app\src\main\AndroidManifest.xml:9:5-11:38
+16        android:name="android.permission.READ_EXTERNAL_STORAGE"
+16-->D:\Project\VibeCode\app\src\main\AndroidManifest.xml:10:9-64
+17        android:maxSdkVersion="32" />
+17-->D:\Project\VibeCode\app\src\main\AndroidManifest.xml:11:9-35
+18    <uses-permission
+18-->D:\Project\VibeCode\app\src\main\AndroidManifest.xml:12:5-14:38
+19        android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+19-->D:\Project\VibeCode\app\src\main\AndroidManifest.xml:13:9-65
+20        android:maxSdkVersion="29" />
+20-->D:\Project\VibeCode\app\src\main\AndroidManifest.xml:14:9-35
+21
+22    <!-- Manage external storage for API 30+ (optional, for broader access) -->
+23    <uses-permission android:name="android.permission.MANAGE_EXTERNAL_STORAGE" />
+23-->D:\Project\VibeCode\app\src\main\AndroidManifest.xml:17:5-19:40
+23-->D:\Project\VibeCode\app\src\main\AndroidManifest.xml:18:9-66
+24
+25    <permission
+25-->[androidx.core:core:1.16.0] C:\Users\koure\.gradle\caches\8.11.1\transforms\e6b2eed326041bd39ea5e96695b1920d\transformed\core-1.16.0\AndroidManifest.xml:22:5-24:47
+26        android:name="com.vibecode.app.debug.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+26-->[androidx.core:core:1.16.0] C:\Users\koure\.gradle\caches\8.11.1\transforms\e6b2eed326041bd39ea5e96695b1920d\transformed\core-1.16.0\AndroidManifest.xml:23:9-81
+27        android:protectionLevel="signature" />
+27-->[androidx.core:core:1.16.0] C:\Users\koure\.gradle\caches\8.11.1\transforms\e6b2eed326041bd39ea5e96695b1920d\transformed\core-1.16.0\AndroidManifest.xml:24:9-44
+28
+29    <uses-permission android:name="com.vibecode.app.debug.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+29-->[androidx.core:core:1.16.0] C:\Users\koure\.gradle\caches\8.11.1\transforms\e6b2eed326041bd39ea5e96695b1920d\transformed\core-1.16.0\AndroidManifest.xml:26:5-97
+29-->[androidx.core:core:1.16.0] C:\Users\koure\.gradle\caches\8.11.1\transforms\e6b2eed326041bd39ea5e96695b1920d\transformed\core-1.16.0\AndroidManifest.xml:26:22-94
+30
+31    <application
+31-->D:\Project\VibeCode\app\src\main\AndroidManifest.xml:21:5-83:19
+32        android:name="com.vibecode.app.VibeCodeApp"
+32-->D:\Project\VibeCode\app\src\main\AndroidManifest.xml:22:9-36
+33        android:allowBackup="true"
+33-->D:\Project\VibeCode\app\src\main\AndroidManifest.xml:23:9-35
+34        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
+34-->[androidx.core:core:1.16.0] C:\Users\koure\.gradle\caches\8.11.1\transforms\e6b2eed326041bd39ea5e96695b1920d\transformed\core-1.16.0\AndroidManifest.xml:28:18-86
+35        android:debuggable="true"
+36        android:extractNativeLibs="false"
+37        android:hardwareAccelerated="true"
+37-->D:\Project\VibeCode\app\src\main\AndroidManifest.xml:29:9-43
+38        android:icon="@mipmap/ic_launcher"
+38-->D:\Project\VibeCode\app\src\main\AndroidManifest.xml:24:9-43
+39        android:label="@string/app_name"
+39-->D:\Project\VibeCode\app\src\main\AndroidManifest.xml:25:9-41
+40        android:roundIcon="@mipmap/ic_launcher_round"
+40-->D:\Project\VibeCode\app\src\main\AndroidManifest.xml:26:9-54
+41        android:supportsRtl="true"
+41-->D:\Project\VibeCode\app\src\main\AndroidManifest.xml:27:9-35
+42        android:theme="@style/Theme.VibeCode" >
+42-->D:\Project\VibeCode\app\src\main\AndroidManifest.xml:28:9-46
+43        <activity
+43-->D:\Project\VibeCode\app\src\main\AndroidManifest.xml:32:9-71:20
+44            android:name="com.vibecode.app.MainActivity"
+44-->D:\Project\VibeCode\app\src\main\AndroidManifest.xml:33:13-41
+45            android:configChanges="orientation|screenSize|screenLayout|keyboardHidden|keyboard|smallestScreenSize|density"
+45-->D:\Project\VibeCode\app\src\main\AndroidManifest.xml:35:13-123
+46            android:exported="true"
+46-->D:\Project\VibeCode\app\src\main\AndroidManifest.xml:34:13-36
+47            android:launchMode="singleTask"
+47-->D:\Project\VibeCode\app\src\main\AndroidManifest.xml:37:13-44
+48            android:resizeableActivity="true"
+48-->D:\Project\VibeCode\app\src\main\AndroidManifest.xml:38:13-46
+49            android:windowSoftInputMode="adjustResize" >
+49-->D:\Project\VibeCode\app\src\main\AndroidManifest.xml:36:13-55
+50
+51            <!-- Support multi-window / split screen -->
+52            <layout
+52-->D:\Project\VibeCode\app\src\main\AndroidManifest.xml:42:13-46:44
+53                android:defaultHeight="500dp"
+53-->D:\Project\VibeCode\app\src\main\AndroidManifest.xml:43:17-46
+54                android:defaultWidth="600dp"
+54-->D:\Project\VibeCode\app\src\main\AndroidManifest.xml:44:17-45
+55                android:minHeight="400dp"
+55-->D:\Project\VibeCode\app\src\main\AndroidManifest.xml:45:17-42
+56                android:minWidth="300dp" />
+56-->D:\Project\VibeCode\app\src\main\AndroidManifest.xml:46:17-41
+57
+58            <intent-filter>
+58-->D:\Project\VibeCode\app\src\main\AndroidManifest.xml:48:13-51:29
+59                <action android:name="android.intent.action.MAIN" />
+59-->D:\Project\VibeCode\app\src\main\AndroidManifest.xml:49:17-69
+59-->D:\Project\VibeCode\app\src\main\AndroidManifest.xml:49:25-66
+60
+61                <category android:name="android.intent.category.LAUNCHER" />
+61-->D:\Project\VibeCode\app\src\main\AndroidManifest.xml:50:17-77
+61-->D:\Project\VibeCode\app\src\main\AndroidManifest.xml:50:27-74
+62            </intent-filter>
+63
+64            <!-- Handle text file types for "Open With" -->
+65            <intent-filter>
+65-->D:\Project\VibeCode\app\src\main\AndroidManifest.xml:54:13-58:29
+66                <action android:name="android.intent.action.VIEW" />
+66-->D:\Project\VibeCode\app\src\main\AndroidManifest.xml:55:17-69
+66-->D:\Project\VibeCode\app\src\main\AndroidManifest.xml:55:25-66
+67
+68                <category android:name="android.intent.category.DEFAULT" />
+68-->D:\Project\VibeCode\app\src\main\AndroidManifest.xml:56:17-76
+68-->D:\Project\VibeCode\app\src\main\AndroidManifest.xml:56:27-73
+69
+70                <data android:mimeType="text/*" />
+70-->D:\Project\VibeCode\app\src\main\AndroidManifest.xml:57:17-51
+70-->D:\Project\VibeCode\app\src\main\AndroidManifest.xml:57:23-48
+71            </intent-filter>
+72            <intent-filter>
+72-->D:\Project\VibeCode\app\src\main\AndroidManifest.xml:60:13-64:29
+73                <action android:name="android.intent.action.VIEW" />
+73-->D:\Project\VibeCode\app\src\main\AndroidManifest.xml:55:17-69
+73-->D:\Project\VibeCode\app\src\main\AndroidManifest.xml:55:25-66
+74
+75                <category android:name="android.intent.category.DEFAULT" />
+75-->D:\Project\VibeCode\app\src\main\AndroidManifest.xml:56:17-76
+75-->D:\Project\VibeCode\app\src\main\AndroidManifest.xml:56:27-73
+76
+77                <data android:mimeType="application/json" />
+77-->D:\Project\VibeCode\app\src\main\AndroidManifest.xml:57:17-51
+77-->D:\Project\VibeCode\app\src\main\AndroidManifest.xml:57:23-48
+78            </intent-filter>
+79            <intent-filter>
+79-->D:\Project\VibeCode\app\src\main\AndroidManifest.xml:66:13-70:29
+80                <action android:name="android.intent.action.VIEW" />
+80-->D:\Project\VibeCode\app\src\main\AndroidManifest.xml:55:17-69
+80-->D:\Project\VibeCode\app\src\main\AndroidManifest.xml:55:25-66
+81
+82                <category android:name="android.intent.category.DEFAULT" />
+82-->D:\Project\VibeCode\app\src\main\AndroidManifest.xml:56:17-76
+82-->D:\Project\VibeCode\app\src\main\AndroidManifest.xml:56:27-73
+83
+84                <data android:mimeType="application/xml" />
+84-->D:\Project\VibeCode\app\src\main\AndroidManifest.xml:57:17-51
+84-->D:\Project\VibeCode\app\src\main\AndroidManifest.xml:57:23-48
+85            </intent-filter>
+86        </activity>
+87
+88        <!-- FileProvider for sharing files if needed -->
+89        <provider
+90            android:name="androidx.core.content.FileProvider"
+90-->D:\Project\VibeCode\app\src\main\AndroidManifest.xml:75:13-62
+91            android:authorities="com.vibecode.app.debug.fileprovider"
+91-->D:\Project\VibeCode\app\src\main\AndroidManifest.xml:76:13-64
+92            android:exported="false"
+92-->D:\Project\VibeCode\app\src\main\AndroidManifest.xml:77:13-37
+93            android:grantUriPermissions="true" >
+93-->D:\Project\VibeCode\app\src\main\AndroidManifest.xml:78:13-47
+94            <meta-data
+94-->D:\Project\VibeCode\app\src\main\AndroidManifest.xml:79:13-81:54
+95                android:name="android.support.FILE_PROVIDER_PATHS"
+95-->D:\Project\VibeCode\app\src\main\AndroidManifest.xml:80:17-67
+96                android:resource="@xml/file_paths" />
+96-->D:\Project\VibeCode\app\src\main\AndroidManifest.xml:81:17-51
+97        </provider>
+98
+99        <uses-library
+99-->[androidx.window:window:1.4.0] C:\Users\koure\.gradle\caches\8.11.1\transforms\e08862ec29de081e3120f441a44fda21\transformed\window-1.4.0\AndroidManifest.xml:23:9-25:40
+100            android:name="androidx.window.extensions"
+100-->[androidx.window:window:1.4.0] C:\Users\koure\.gradle\caches\8.11.1\transforms\e08862ec29de081e3120f441a44fda21\transformed\window-1.4.0\AndroidManifest.xml:24:13-54
+101            android:required="false" />
+101-->[androidx.window:window:1.4.0] C:\Users\koure\.gradle\caches\8.11.1\transforms\e08862ec29de081e3120f441a44fda21\transformed\window-1.4.0\AndroidManifest.xml:25:13-37
+102        <uses-library
+102-->[androidx.window:window:1.4.0] C:\Users\koure\.gradle\caches\8.11.1\transforms\e08862ec29de081e3120f441a44fda21\transformed\window-1.4.0\AndroidManifest.xml:26:9-28:40
+103            android:name="androidx.window.sidecar"
+103-->[androidx.window:window:1.4.0] C:\Users\koure\.gradle\caches\8.11.1\transforms\e08862ec29de081e3120f441a44fda21\transformed\window-1.4.0\AndroidManifest.xml:27:13-51
+104            android:required="false" />
+104-->[androidx.window:window:1.4.0] C:\Users\koure\.gradle\caches\8.11.1\transforms\e08862ec29de081e3120f441a44fda21\transformed\window-1.4.0\AndroidManifest.xml:28:13-37
+105
+106        <activity
+106-->[androidx.compose.ui:ui-tooling-android:1.8.2] C:\Users\koure\.gradle\caches\8.11.1\transforms\fabfa4dfaadb3c9e3d897a2309aa3a03\transformed\ui-tooling-release\AndroidManifest.xml:23:9-25:39
+107            android:name="androidx.compose.ui.tooling.PreviewActivity"
+107-->[androidx.compose.ui:ui-tooling-android:1.8.2] C:\Users\koure\.gradle\caches\8.11.1\transforms\fabfa4dfaadb3c9e3d897a2309aa3a03\transformed\ui-tooling-release\AndroidManifest.xml:24:13-71
+108            android:exported="true" />
+108-->[androidx.compose.ui:ui-tooling-android:1.8.2] C:\Users\koure\.gradle\caches\8.11.1\transforms\fabfa4dfaadb3c9e3d897a2309aa3a03\transformed\ui-tooling-release\AndroidManifest.xml:25:13-36
+109
+110        <provider
+110-->[androidx.emoji2:emoji2:1.4.0] C:\Users\koure\.gradle\caches\8.11.1\transforms\94783c532ff9a6fcf95a6fc3baf8943d\transformed\emoji2-1.4.0\AndroidManifest.xml:24:9-32:20
+111            android:name="androidx.startup.InitializationProvider"
+111-->[androidx.emoji2:emoji2:1.4.0] C:\Users\koure\.gradle\caches\8.11.1\transforms\94783c532ff9a6fcf95a6fc3baf8943d\transformed\emoji2-1.4.0\AndroidManifest.xml:25:13-67
+112            android:authorities="com.vibecode.app.debug.androidx-startup"
+112-->[androidx.emoji2:emoji2:1.4.0] C:\Users\koure\.gradle\caches\8.11.1\transforms\94783c532ff9a6fcf95a6fc3baf8943d\transformed\emoji2-1.4.0\AndroidManifest.xml:26:13-68
+113            android:exported="false" >
+113-->[androidx.emoji2:emoji2:1.4.0] C:\Users\koure\.gradle\caches\8.11.1\transforms\94783c532ff9a6fcf95a6fc3baf8943d\transformed\emoji2-1.4.0\AndroidManifest.xml:27:13-37
+114            <meta-data
+114-->[androidx.emoji2:emoji2:1.4.0] C:\Users\koure\.gradle\caches\8.11.1\transforms\94783c532ff9a6fcf95a6fc3baf8943d\transformed\emoji2-1.4.0\AndroidManifest.xml:29:13-31:52
+115                android:name="androidx.emoji2.text.EmojiCompatInitializer"
+115-->[androidx.emoji2:emoji2:1.4.0] C:\Users\koure\.gradle\caches\8.11.1\transforms\94783c532ff9a6fcf95a6fc3baf8943d\transformed\emoji2-1.4.0\AndroidManifest.xml:30:17-75
+116                android:value="androidx.startup" />
+116-->[androidx.emoji2:emoji2:1.4.0] C:\Users\koure\.gradle\caches\8.11.1\transforms\94783c532ff9a6fcf95a6fc3baf8943d\transformed\emoji2-1.4.0\AndroidManifest.xml:31:17-49
+117            <meta-data
+117-->[androidx.lifecycle:lifecycle-process:2.9.1] C:\Users\koure\.gradle\caches\8.11.1\transforms\b0576faeacfe29d6ad148d19701de588\transformed\lifecycle-process-2.9.1\AndroidManifest.xml:29:13-31:52
+118                android:name="androidx.lifecycle.ProcessLifecycleInitializer"
+118-->[androidx.lifecycle:lifecycle-process:2.9.1] C:\Users\koure\.gradle\caches\8.11.1\transforms\b0576faeacfe29d6ad148d19701de588\transformed\lifecycle-process-2.9.1\AndroidManifest.xml:30:17-78
+119                android:value="androidx.startup" />
+119-->[androidx.lifecycle:lifecycle-process:2.9.1] C:\Users\koure\.gradle\caches\8.11.1\transforms\b0576faeacfe29d6ad148d19701de588\transformed\lifecycle-process-2.9.1\AndroidManifest.xml:31:17-49
+120            <meta-data
+120-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\koure\.gradle\caches\8.11.1\transforms\ef6ef25a2fbec5a669eede3c6ad5c46e\transformed\profileinstaller-1.4.0\AndroidManifest.xml:29:13-31:52
+121                android:name="androidx.profileinstaller.ProfileInstallerInitializer"
+121-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\koure\.gradle\caches\8.11.1\transforms\ef6ef25a2fbec5a669eede3c6ad5c46e\transformed\profileinstaller-1.4.0\AndroidManifest.xml:30:17-85
+122                android:value="androidx.startup" />
+122-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\koure\.gradle\caches\8.11.1\transforms\ef6ef25a2fbec5a669eede3c6ad5c46e\transformed\profileinstaller-1.4.0\AndroidManifest.xml:31:17-49
+123        </provider>
+124
+125        <activity
+125-->[androidx.compose.ui:ui-test-manifest:1.8.2] C:\Users\koure\.gradle\caches\8.11.1\transforms\8a9a40d8f111a89e2e4e6f0a9563c4f4\transformed\ui-test-manifest-1.8.2\AndroidManifest.xml:23:9-26:79
+126            android:name="androidx.activity.ComponentActivity"
+126-->[androidx.compose.ui:ui-test-manifest:1.8.2] C:\Users\koure\.gradle\caches\8.11.1\transforms\8a9a40d8f111a89e2e4e6f0a9563c4f4\transformed\ui-test-manifest-1.8.2\AndroidManifest.xml:24:13-63
+127            android:exported="true"
+127-->[androidx.compose.ui:ui-test-manifest:1.8.2] C:\Users\koure\.gradle\caches\8.11.1\transforms\8a9a40d8f111a89e2e4e6f0a9563c4f4\transformed\ui-test-manifest-1.8.2\AndroidManifest.xml:25:13-36
+128            android:theme="@android:style/Theme.Material.Light.NoActionBar" />
+128-->[androidx.compose.ui:ui-test-manifest:1.8.2] C:\Users\koure\.gradle\caches\8.11.1\transforms\8a9a40d8f111a89e2e4e6f0a9563c4f4\transformed\ui-test-manifest-1.8.2\AndroidManifest.xml:26:13-76
+129
+130        <receiver
+130-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\koure\.gradle\caches\8.11.1\transforms\ef6ef25a2fbec5a669eede3c6ad5c46e\transformed\profileinstaller-1.4.0\AndroidManifest.xml:34:9-52:20
+131            android:name="androidx.profileinstaller.ProfileInstallReceiver"
+131-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\koure\.gradle\caches\8.11.1\transforms\ef6ef25a2fbec5a669eede3c6ad5c46e\transformed\profileinstaller-1.4.0\AndroidManifest.xml:35:13-76
+132            android:directBootAware="false"
+132-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\koure\.gradle\caches\8.11.1\transforms\ef6ef25a2fbec5a669eede3c6ad5c46e\transformed\profileinstaller-1.4.0\AndroidManifest.xml:36:13-44
+133            android:enabled="true"
+133-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\koure\.gradle\caches\8.11.1\transforms\ef6ef25a2fbec5a669eede3c6ad5c46e\transformed\profileinstaller-1.4.0\AndroidManifest.xml:37:13-35
+134            android:exported="true"
+134-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\koure\.gradle\caches\8.11.1\transforms\ef6ef25a2fbec5a669eede3c6ad5c46e\transformed\profileinstaller-1.4.0\AndroidManifest.xml:38:13-36
+135            android:permission="android.permission.DUMP" >
+135-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\koure\.gradle\caches\8.11.1\transforms\ef6ef25a2fbec5a669eede3c6ad5c46e\transformed\profileinstaller-1.4.0\AndroidManifest.xml:39:13-57
+136            <intent-filter>
+136-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\koure\.gradle\caches\8.11.1\transforms\ef6ef25a2fbec5a669eede3c6ad5c46e\transformed\profileinstaller-1.4.0\AndroidManifest.xml:40:13-42:29
+137                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE" />
+137-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\koure\.gradle\caches\8.11.1\transforms\ef6ef25a2fbec5a669eede3c6ad5c46e\transformed\profileinstaller-1.4.0\AndroidManifest.xml:41:17-91
+137-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\koure\.gradle\caches\8.11.1\transforms\ef6ef25a2fbec5a669eede3c6ad5c46e\transformed\profileinstaller-1.4.0\AndroidManifest.xml:41:25-88
+138            </intent-filter>
+139            <intent-filter>
+139-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\koure\.gradle\caches\8.11.1\transforms\ef6ef25a2fbec5a669eede3c6ad5c46e\transformed\profileinstaller-1.4.0\AndroidManifest.xml:43:13-45:29
+140                <action android:name="androidx.profileinstaller.action.SKIP_FILE" />
+140-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\koure\.gradle\caches\8.11.1\transforms\ef6ef25a2fbec5a669eede3c6ad5c46e\transformed\profileinstaller-1.4.0\AndroidManifest.xml:44:17-85
+140-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\koure\.gradle\caches\8.11.1\transforms\ef6ef25a2fbec5a669eede3c6ad5c46e\transformed\profileinstaller-1.4.0\AndroidManifest.xml:44:25-82
+141            </intent-filter>
+142            <intent-filter>
+142-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\koure\.gradle\caches\8.11.1\transforms\ef6ef25a2fbec5a669eede3c6ad5c46e\transformed\profileinstaller-1.4.0\AndroidManifest.xml:46:13-48:29
+143                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE" />
+143-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\koure\.gradle\caches\8.11.1\transforms\ef6ef25a2fbec5a669eede3c6ad5c46e\transformed\profileinstaller-1.4.0\AndroidManifest.xml:47:17-88
+143-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\koure\.gradle\caches\8.11.1\transforms\ef6ef25a2fbec5a669eede3c6ad5c46e\transformed\profileinstaller-1.4.0\AndroidManifest.xml:47:25-85
+144            </intent-filter>
+145            <intent-filter>
+145-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\koure\.gradle\caches\8.11.1\transforms\ef6ef25a2fbec5a669eede3c6ad5c46e\transformed\profileinstaller-1.4.0\AndroidManifest.xml:49:13-51:29
+146                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION" />
+146-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\koure\.gradle\caches\8.11.1\transforms\ef6ef25a2fbec5a669eede3c6ad5c46e\transformed\profileinstaller-1.4.0\AndroidManifest.xml:50:17-95
+146-->[androidx.profileinstaller:profileinstaller:1.4.0] C:\Users\koure\.gradle\caches\8.11.1\transforms\ef6ef25a2fbec5a669eede3c6ad5c46e\transformed\profileinstaller-1.4.0\AndroidManifest.xml:50:25-92
+147            </intent-filter>
+148        </receiver>
+149    </application>
+150
+151</manifest>

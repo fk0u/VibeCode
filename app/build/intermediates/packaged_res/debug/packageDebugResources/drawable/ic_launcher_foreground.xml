@@ -1,0 +1,27 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.aapt.io/app"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillType="nonZero"
+        android:pathData="M 0,0 L 108,0 L 108,108 L 0,108 Z" />
+    <!-- Gradient path for background of foreground -->
+    <path
+        android:pathData="M24,24 h60 v60 h-60 z"
+        android:fillColor="#00000000" />
+    <!-- Code symbol / logo: V shape blended with code brackets -->
+    <path
+        android:strokeWidth="5"
+        android:strokeColor="#007ACC"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M38,44 L26,54 L38,64 M70,44 L82,54 L70,64" />
+    <path
+        android:strokeWidth="6"
+        android:strokeColor="#0098FF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M44,38 L54,70 L64,38" />
+</vector>

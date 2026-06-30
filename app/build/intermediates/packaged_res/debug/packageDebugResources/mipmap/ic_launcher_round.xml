@@ -1,0 +1,23 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Background circle -->
+    <path
+        android:fillColor="#1E1E1E"
+        android:pathData="M24,24m-20,0a20,20 0,1 1,40 0a20,20 0,1 1,-40 0" />
+    <!-- VibeCode logo/brackets -->
+    <path
+        android:strokeWidth="2.5"
+        android:strokeColor="#007ACC"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M17,19 L11,24 L17,29 M31,19 L37,24 L31,29" />
+    <path
+        android:strokeWidth="3.0"
+        android:strokeColor="#0098FF"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M20,16 L24,32 L28,16" />
+</vector>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- VS Code Dark theme colors -->
+    <color name="vs_dark_background">#FF1E1E1E</color>
+    <color name="vs_dark_surface">#FF252526</color>
+    <color name="vs_dark_primary">#FF007ACC</color>
+    <color name="vs_dark_text">#FFD4D4D4</color>
+    <color name="vs_dark_status_bar">#FF007ACC</color>
+    <color name="vs_dark_border">#FF474747</color>
+
+    <!-- VS Code Light theme colors -->
+    <color name="vs_light_background">#FFFFFFFF</color>
+    <color name="vs_light_surface">#FFF3F3F3</color>
+    <color name="vs_light_primary">#FF007ACC</color>
+    <color name="vs_light_text">#FF333333</color>
+
+    <!-- Semantic colors -->
+    <color name="error">#FFF44747</color>
+    <color name="warning">#FFCCA700</color>
+    <color name="success">#FF89D185</color>
+    <color name="info">#FF75BEFF</color>
+</resources>
