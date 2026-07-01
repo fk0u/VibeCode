@@ -1,1 +1,0 @@
--keep,allowobfuscation,allowshrinking class com.vibecode.app.ui.viewmodel.GitViewModel
