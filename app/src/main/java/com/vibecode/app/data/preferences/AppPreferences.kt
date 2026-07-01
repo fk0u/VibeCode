@@ -43,6 +43,8 @@ class AppPreferences @Inject constructor(
         val SHOW_HIDDEN_FILES = booleanPreferencesKey("show_hidden_files")
         val GIT_AUTHOR_NAME = stringPreferencesKey("git_author_name")
         val GIT_AUTHOR_EMAIL = stringPreferencesKey("git_author_email")
+        val GIT_USERNAME = stringPreferencesKey("git_username")
+        val GIT_TOKEN = stringPreferencesKey("git_token")
     }
 
     // --- Editor Theme ---
@@ -160,4 +162,22 @@ class AppPreferences @Inject constructor(
     suspend fun setGitAuthorEmail(email: String) {
         dataStore.edit { it[Keys.GIT_AUTHOR_EMAIL] = email }
     }
+
+    // --- Git Credentials ---
+    val gitUsername: Flow<String> = dataStore.data.map { prefs ->
+        prefs[Keys.GIT_USERNAME] ?: ""
+    }
+
+    suspend fun setGitUsername(username: String) {
+        dataStore.edit { it[Keys.GIT_USERNAME] = username }
+    }
+
+    val gitToken: Flow<String> = dataStore.data.map { prefs ->
+        prefs[Keys.GIT_TOKEN] ?: ""
+    }
+
+    suspend fun setGitToken(token: String) {
+        dataStore.edit { it[Keys.GIT_TOKEN] = token }
+    }
 }
+

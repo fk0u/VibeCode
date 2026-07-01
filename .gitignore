@@ -1,0 +1,25 @@
+# Built artifacts
+/build
+/*/build
+*.apk
+*.aar
+*.ap_
+
+# Android Studio / IntelliJ / IDE
+.idea/
+*.iml
+.gradle/
+.kotlin/
+.navigation/
+captures/
+.crashlytics/
+local.properties
+
+# OS files
+.DS_Store
+Thumbs.db
+*.bak
+*.class
+
+# VibeCode specific: Monaco Editor bundle (setup via python scripts/setup_monaco.py)
+/app/src/main/assets/monaco/monaco-editor/

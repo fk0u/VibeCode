@@ -42,10 +42,11 @@ class GitRepositoryImpl @Inject constructor() : GitRepository {
                     val status = git.status().call()
                     val branch = git.repository.branch ?: "unknown"
 
-                    // Collect modified files
-                    val modified = (status.modified + status.changed).toList().sorted()
-                    val staged = (status.added + status.changed).toList().sorted()
+                    // Collect modified, staged and untracked files
+                    val modified = (status.modified + status.missing).toList().sorted()
+                    val staged = (status.added + status.changed + status.removed).toList().sorted()
                     val untracked = status.untracked.toList().sorted()
+
 
                     // Check for remote
                     val remotes = git.remoteList().call()
@@ -321,6 +322,72 @@ class GitRepositoryImpl @Inject constructor() : GitRepository {
         }
     }
 
+    override suspend fun push(
+        directoryPath: String,
+        username: String?,
+        token: String?
+    ): Result<Unit> = withContext(Dispatchers.IO) {
+        try {
+            openGit(directoryPath).use { git ->
+                val pushCmd = git.push()
+                if (!username.isNullOrBlank() && !token.isNullOrBlank()) {
+                    pushCmd.setCredentialsProvider(
+                        org.eclipse.jgit.transport.UsernamePasswordCredentialsProvider(username, token)
+                    )
+                }
+                pushCmd.call()
+                Result.success(Unit)
+            }
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+
+    override suspend fun pull(
+        directoryPath: String,
+        username: String?,
+        token: String?
+    ): Result<Unit> = withContext(Dispatchers.IO) {
+        try {
+            openGit(directoryPath).use { git ->
+                val pullCmd = git.pull()
+                if (!username.isNullOrBlank() && !token.isNullOrBlank()) {
+                    pullCmd.setCredentialsProvider(
+                        org.eclipse.jgit.transport.UsernamePasswordCredentialsProvider(username, token)
+                    )
+                }
+                val pullResult = pullCmd.call()
+                if (pullResult.isSuccessful) {
+                    Result.success(Unit)
+                } else {
+                    val mergeResult = pullResult.mergeResult
+                    val mergeStatus = mergeResult?.mergeStatus?.name ?: "UNKNOWN_FAILURE"
+                    Result.failure(Exception("Pull failed with status: $mergeStatus"))
+                }
+            }
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+
+    override suspend fun addRemote(
+        directoryPath: String,
+        name: String,
+        uri: String
+    ): Result<Unit> = withContext(Dispatchers.IO) {
+        try {
+            openGit(directoryPath).use { git ->
+                val config = git.repository.config
+                config.setString("remote", name, "url", uri)
+                config.setString("remote", name, "fetch", "+refs/heads/*:refs/remotes/$name/*")
+                config.save()
+                Result.success(Unit)
+            }
+        } catch (e: Exception) {
+            Result.failure(e)
+        }
+    }
+
     // --- Private helpers ---
 
     /**
@@ -336,3 +403,4 @@ class GitRepositoryImpl @Inject constructor() : GitRepository {
         return Git(repository)
     }
 }
+

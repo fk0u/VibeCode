@@ -119,4 +119,20 @@ interface GitRepository {
      * Used for diffing.
      */
     suspend fun getFileContentAtCommit(directoryPath: String, filePath: String, commitRef: String = "HEAD"): Result<String>
+
+    /**
+     * Push changes to remote.
+     */
+    suspend fun push(directoryPath: String, username: String?, token: String?): Result<Unit>
+
+    /**
+     * Pull changes from remote.
+     */
+    suspend fun pull(directoryPath: String, username: String?, token: String?): Result<Unit>
+
+    /**
+     * Add a remote URL to the git configuration.
+     */
+    suspend fun addRemote(directoryPath: String, name: String, uri: String): Result<Unit>
 }
+

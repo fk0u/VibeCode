@@ -27,6 +27,12 @@ import androidx.compose.material.icons.filled.KeyboardArrowRight
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
+import androidx.compose.material.icons.filled.ArrowDownward
+import androidx.compose.material.icons.filled.ArrowUpward
+import androidx.compose.material.icons.filled.Link
+import androidx.compose.material.icons.filled.Lock
+import androidx.compose.material.icons.filled.Remove
+
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -133,8 +139,13 @@ fun MainScreen(
     var branchToCreate by remember { mutableStateOf("") }
     var showCreateBranchDialog by remember { mutableStateOf(false) }
     var isHtmlPreviewActive by remember { mutableStateOf(false) }
+    var showCredentialsDialog by remember { mutableStateOf(false) }
+    var showAddRemoteDialog by remember { mutableStateOf(false) }
+    var remoteNameInput by remember { mutableStateOf("origin") }
+    var remoteUriInput by remember { mutableStateOf("") }
 
     val drawerState = rememberDrawerState(DrawerValue.Closed)
+
     val scope = rememberCoroutineScope()
 
     // Update git status and terminal working directory when folder changes
@@ -220,9 +231,14 @@ fun MainScreen(
                                     }
                                 }
                             }
-                        }
+                        },
+                        onPush = { gitViewModel.push() },
+                        onPull = { gitViewModel.pull() },
+                        onAddRemoteClick = { showAddRemoteDialog = true },
+                        onCredentialsClick = { showCredentialsDialog = true }
                     )
                 }
+
                 else -> {
                     // Fallback empty view for Run / Extensions
                     Box(
@@ -966,6 +982,107 @@ fun MainScreen(
                 }
             )
         }
+
+        // Git Credentials Dialog
+        if (showCredentialsDialog) {
+            val usernameState = gitViewModel.gitUsername.collectAsState(initial = "")
+            val tokenState = gitViewModel.gitToken.collectAsState(initial = "")
+            var tempUsername by remember { mutableStateOf("") }
+            var tempToken by remember { mutableStateOf("") }
+
+            LaunchedEffect(usernameState.value, tokenState.value) {
+                tempUsername = usernameState.value
+                tempToken = tokenState.value
+            }
+
+            AlertDialog(
+                onDismissRequest = { showCredentialsDialog = false },
+                title = { Text("Git Credentials") },
+                text = {
+                    Column {
+                        Text(
+                            text = "Provide a username and Personal Access Token (PAT) for remote authentication (GitHub, GitLab, etc.).",
+                            color = VSDarkColors.TextSecondary,
+                            fontSize = 12.sp,
+                            modifier = Modifier.padding(bottom = 8.dp)
+                        )
+                        OutlinedTextField(
+                            value = tempUsername,
+                            onValueChange = { tempUsername = it },
+                            label = { Text("Username") },
+                            singleLine = true,
+                            modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp)
+                        )
+                        OutlinedTextField(
+                            value = tempToken,
+                            onValueChange = { tempToken = it },
+                            label = { Text("Personal Access Token") },
+                            singleLine = true,
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                    }
+                },
+                confirmButton = {
+                    TextButton(
+                        onClick = {
+                            gitViewModel.saveCredentials(tempUsername.trim(), tempToken.trim())
+                            showCredentialsDialog = false
+                        }
+                    ) {
+                        Text("Save")
+                    }
+                },
+                dismissButton = {
+                    TextButton(onClick = { showCredentialsDialog = false }) {
+                        Text("Cancel")
+                    }
+                }
+            )
+        }
+
+        // Add Remote Dialog
+        if (showAddRemoteDialog) {
+            AlertDialog(
+                onDismissRequest = { showAddRemoteDialog = false },
+                title = { Text("Add Remote") },
+                text = {
+                    Column {
+                        OutlinedTextField(
+                            value = remoteNameInput,
+                            onValueChange = { remoteNameInput = it },
+                            label = { Text("Remote Name") },
+                            singleLine = true,
+                            modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp)
+                        )
+                        OutlinedTextField(
+                            value = remoteUriInput,
+                            onValueChange = { remoteUriInput = it },
+                            label = { Text("Remote URL (HTTPS)") },
+                            singleLine = true,
+                            modifier = Modifier.fillMaxWidth()
+                        )
+                    }
+                },
+                confirmButton = {
+                    TextButton(
+                        onClick = {
+                            if (remoteNameInput.isNotBlank() && remoteUriInput.isNotBlank()) {
+                                gitViewModel.addRemote(remoteNameInput.trim(), remoteUriInput.trim())
+                                remoteUriInput = ""
+                                showAddRemoteDialog = false
+                            }
+                        }
+                    ) {
+                        Text("Add")
+                    }
+                },
+                dismissButton = {
+                    TextButton(onClick = { showAddRemoteDialog = false }) {
+                        Text("Cancel")
+                    }
+                }
+            )
+        }
     }
 }
 
@@ -982,7 +1099,11 @@ fun GitSourceControlPanel(
     onCommit: (String) -> Unit,
     onInit: () -> Unit,
     onCloneClick: () -> Unit,
-    onFileClick: (String) -> Unit
+    onFileClick: (String) -> Unit,
+    onPush: () -> Unit,
+    onPull: () -> Unit,
+    onAddRemoteClick: () -> Unit,
+    onCredentialsClick: () -> Unit
 ) {
     var commitMessage by remember { mutableStateOf("") }
 
@@ -992,13 +1113,71 @@ fun GitSourceControlPanel(
             .background(VSDarkColors.SidebarBackground)
             .padding(12.dp)
     ) {
-        Text(
-            text = "SOURCE CONTROL",
-            color = VSDarkColors.TextSecondary,
-            fontSize = 11.sp,
-            fontWeight = FontWeight.Bold,
-            letterSpacing = 0.5.sp
-        )
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Text(
+                text = "SOURCE CONTROL",
+                color = VSDarkColors.TextSecondary,
+                fontSize = 11.sp,
+                fontWeight = FontWeight.Bold,
+                letterSpacing = 0.5.sp,
+                modifier = Modifier.weight(1f)
+            )
+
+            if (gitStatus.isRepository) {
+                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+                    IconButton(
+                        onClick = onPull,
+                        modifier = Modifier.size(24.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.ArrowDownward,
+                            contentDescription = "Pull",
+                            tint = VSDarkColors.TextSecondary,
+                            modifier = Modifier.size(16.dp)
+                        )
+                    }
+                    IconButton(
+                        onClick = onPush,
+                        modifier = Modifier.size(24.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.ArrowUpward,
+                            contentDescription = "Push",
+                            tint = VSDarkColors.TextSecondary,
+                            modifier = Modifier.size(16.dp)
+                        )
+                    }
+                    if (!gitStatus.hasRemote) {
+                        IconButton(
+                            onClick = onAddRemoteClick,
+                            modifier = Modifier.size(24.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Link,
+                                contentDescription = "Add Remote",
+                                tint = VSDarkColors.TextSecondary,
+                                modifier = Modifier.size(16.dp)
+                            )
+                        }
+                    }
+                    IconButton(
+                        onClick = onCredentialsClick,
+                        modifier = Modifier.size(24.dp)
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Lock,
+                            contentDescription = "Credentials",
+                            tint = VSDarkColors.TextSecondary,
+                            modifier = Modifier.size(16.dp)
+                        )
+                    }
+                }
+            }
+        }
 
         Spacer(modifier = Modifier.height(12.dp))
 
@@ -1062,34 +1241,88 @@ fun GitSourceControlPanel(
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            // Unstaged Files Header
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
+            LazyColumn(
+                modifier = Modifier.fillMaxWidth().weight(1f),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                Text(
-                    text = "Changes (${gitStatus.modifiedFiles.size + gitStatus.untrackedFiles.size})",
-                    color = VSDarkColors.TextSecondary,
-                    fontSize = 11.sp,
-                    fontWeight = FontWeight.SemiBold
-                )
-                IconButton(
-                    onClick = onStageAll,
-                    modifier = Modifier.size(20.dp)
-                ) {
-                    Icon(
-                        imageVector = Icons.Default.Add,
-                        contentDescription = "Stage All",
-                        tint = VSDarkColors.TextSecondary,
-                        modifier = Modifier.size(14.dp)
-                    )
+                // Staged Changes Section
+                if (gitStatus.stagedFiles.isNotEmpty()) {
+                    item {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = "Staged Changes (${gitStatus.stagedFiles.size})",
+                                color = VSDarkColors.TextSecondary,
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                modifier = Modifier.weight(1f)
+                            )
+                        }
+                    }
+                    items(gitStatus.stagedFiles) { file ->
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .clickable { onFileClick(file) }
+                                .padding(vertical = 4.dp),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                text = file,
+                                color = VSDarkColors.TextPrimary,
+                                fontSize = 12.sp,
+                                maxLines = 1,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.weight(1f)
+                            )
+                            IconButton(
+                                onClick = { onUnstageFile(file) },
+                                modifier = Modifier.size(20.dp)
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.Remove,
+                                    contentDescription = "Unstage",
+                                    tint = VSDarkColors.TextSecondary,
+                                    modifier = Modifier.size(12.dp)
+                                )
+                            }
+                        }
+                    }
                 }
-            }
 
-            // Unstaged Files List
-            LazyColumn(modifier = Modifier.fillMaxWidth().weight(1f)) {
-                items(gitStatus.modifiedFiles + gitStatus.untrackedFiles) { file ->
+                // Changes Section (Unstaged + Untracked)
+                val changesCount = gitStatus.modifiedFiles.size + gitStatus.untrackedFiles.size
+                item {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = "Changes ($changesCount)",
+                            color = VSDarkColors.TextSecondary,
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.SemiBold,
+                            modifier = Modifier.weight(1f)
+                        )
+                        IconButton(
+                            onClick = onStageAll,
+                            modifier = Modifier.size(20.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Add,
+                                contentDescription = "Stage All",
+                                tint = VSDarkColors.TextSecondary,
+                                modifier = Modifier.size(14.dp)
+                            )
+                        }
+                    }
+                }
+
+                items(gitStatus.modifiedFiles) { file ->
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
@@ -1119,10 +1352,42 @@ fun GitSourceControlPanel(
                         }
                     }
                 }
+
+                items(gitStatus.untrackedFiles) { file ->
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clickable { onFileClick(file) }
+                            .padding(vertical = 4.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = "$file (untracked)",
+                            color = VSDarkColors.TextMuted,
+                            fontSize = 12.sp,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
+                            modifier = Modifier.weight(1f)
+                        )
+                        IconButton(
+                            onClick = { onStageFile(file) },
+                            modifier = Modifier.size(20.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Add,
+                                contentDescription = "Stage",
+                                tint = VSDarkColors.TextSecondary,
+                                modifier = Modifier.size(12.dp)
+                            )
+                        }
+                    }
+                }
             }
         }
     }
 }
+
 
 /**
  * Global Search Sidebar Panel.

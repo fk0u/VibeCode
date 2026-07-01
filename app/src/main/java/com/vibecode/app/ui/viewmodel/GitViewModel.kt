@@ -8,8 +8,10 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+import com.vibecode.app.data.preferences.AppPreferences
 
 /**
  * ViewModel for Git operations.
@@ -17,8 +19,12 @@ import javax.inject.Inject
  */
 @HiltViewModel
 class GitViewModel @Inject constructor(
-    private val gitRepository: GitRepository
+    private val gitRepository: GitRepository,
+    private val appPreferences: AppPreferences
 ) : ViewModel() {
+
+    val gitUsername = appPreferences.gitUsername
+    val gitToken = appPreferences.gitToken
 
     private val _gitStatus = MutableStateFlow(GitStatus())
     val gitStatus: StateFlow<GitStatus> = _gitStatus.asStateFlow()
@@ -282,4 +288,78 @@ class GitViewModel @Inject constructor(
     fun clearError() {
         _error.value = null
     }
+
+    /**
+     * Push current branch to remote.
+     */
+    fun push(onSuccess: () -> Unit = {}) {
+        val repoPath = currentRepoPath ?: return
+        viewModelScope.launch {
+            _isLoading.value = true
+            _error.value = null
+            val user = appPreferences.gitUsername.first()
+            val token = appPreferences.gitToken.first()
+            gitRepository.push(repoPath, user, token)
+                .onSuccess {
+                    refreshStatus()
+                    onSuccess()
+                }
+                .onFailure { error ->
+                    _error.value = "Push failed: ${error.message}"
+                }
+            _isLoading.value = false
+        }
+    }
+
+    /**
+     * Pull updates from remote.
+     */
+    fun pull(onSuccess: () -> Unit = {}) {
+        val repoPath = currentRepoPath ?: return
+        viewModelScope.launch {
+            _isLoading.value = true
+            _error.value = null
+            val user = appPreferences.gitUsername.first()
+            val token = appPreferences.gitToken.first()
+            gitRepository.pull(repoPath, user, token)
+                .onSuccess {
+                    refreshStatus()
+                    onSuccess()
+                }
+                .onFailure { error ->
+                    _error.value = "Pull failed: ${error.message}"
+                }
+            _isLoading.value = false
+        }
+    }
+
+    /**
+     * Add a remote repository url.
+     */
+    fun addRemote(name: String, uri: String) {
+        val repoPath = currentRepoPath ?: return
+        viewModelScope.launch {
+            _isLoading.value = true
+            _error.value = null
+            gitRepository.addRemote(repoPath, name, uri)
+                .onSuccess {
+                    refreshStatus()
+                }
+                .onFailure { error ->
+                    _error.value = "Failed to add remote: ${error.message}"
+                }
+            _isLoading.value = false
+        }
+    }
+
+    /**
+     * Save Git credentials to app preferences.
+     */
+    fun saveCredentials(username: String, token: String) {
+        viewModelScope.launch {
+            appPreferences.setGitUsername(username)
+            appPreferences.setGitToken(token)
+        }
+    }
 }
+
